@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dhaka University of Engineering &amp; Technology, Gazipur</title>
+<link href="https://fonts.googleapis.com/css2?family=Times+New+Roman&family=Georgia&display=swap" rel="stylesheet">
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box
+  }
+
+  body {
+    font-family: Georgia, serif;
+    font-size: 15px;
+    color: #000;
+    background: #fff
+  }
+
+  .duet-wrapper {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 15px
+  }
+
+  .duet-header {
+    padding: 12px 15px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    border-bottom: 2px solid #333
+  }
+
+  .duet-logo {
+    width: 70px;
+    height: 70px;
+    object-fit: contain;
+    flex-shrink: 0
+  }
+
+  .duet-logo-placeholder {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    color: #fff;
+    font-weight: bold;
+    text-align: center;
+    line-height: 1.2;
+    flex-shrink: 0;
+    overflow: hidden
+  }
+
+  .duet-uni-name {
+    text-align: center;
+    flex: 1
+  }
+
+  .duet-uni-name h1 {
+    font-size: clamp(18px, 3vw, 26px);
+    font-weight: bold;
+    font-family: Georgia, serif
+  }
+
+  .duet-uni-name h2 {
+    font-size: clamp(15px, 2.5vw, 20px);
+    font-weight: bold
+  }
+
+  .duet-uni-name p {
+    font-style: italic;
+    font-size: clamp(13px, 1.8vw, 16px)
+  }
+
+  .duet-nav {
+    text-align: center;
+    padding: 8px 15px;
+    border-bottom: 2px solid #333;
+    border-top: 1px solid #ccc
+  }
+
+  .duet-nav a {
+    color: #00c;
+    text-decoration: underline;
+    font-size: 14px;
+    margin: 0 8px
+  }
+
+  .duet-nav span {
+    color: #000;
+    font-size: 14px
+  }
+
+  .duet-section {
+    padding: 20px 15px;
+    border-bottom: 1px solid #ccc
+  }
+
+  .duet-section-title {
+    text-align: center;
+    font-size: clamp(16px, 2.5vw, 20px);
+    font-weight: bold;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    font-family: Georgia, serif
+  }
+
+  .duet-welcome-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    align-items: start
+  }
+
+  .duet-welcome-text {
+    font-size: 14px;
+    line-height: 1.7
+  }
+
+  .duet-img-box {
+    width: 100%;
+    aspect-ratio: 4/3;
+    object-fit: cover;
+    display: block
+  }
+
+  .duet-img-placeholder {
+    width: 100%;
+    aspect-ratio: 4/3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 13px;
+    text-align: center;
+    overflow: hidden
+  }
+
+  .duet-about-text {
+    font-size: 14px;
+    line-height: 1.8
+  }
+
+  .duet-about-text strong {
+    font-weight: bold
+  }
+
+  .duet-about-text em {
+    font-style: italic
+  }
+
+  .duet-two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    padding: 20px 15px;
+    border-bottom: 1px solid #ccc
+  }
+
+  .duet-col-title {
+    font-size: clamp(14px, 2vw, 17px);
+    font-weight: bold;
+    text-transform: uppercase;
+    text-align: center;
+    margin-bottom: 12px;
+    font-family: Georgia, serif
+  }
+
+  .duet-dept-list {
+    list-style: disc;
+    padding-left: 22px
+  }
+
+  .duet-dept-list li {
+    font-size: 13.5px;
+    line-height: 1.9
+  }
+
+  .duet-process-list {
+    list-style: decimal;
+    padding-left: 22px
+  }
+
+  .duet-process-list li {
+    font-size: 13.5px;
+    line-height: 1.9
+  }
+
+  .duet-gallery {
+    padding: 20px 15px;
+    border-bottom: 1px solid #ccc
+  }
+
+  .duet-gallery-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px
+  }
+
+  .duet-gallery-img {
+    width: 100%;
+    aspect-ratio: 4/3;
+    object-fit: cover;
+    display: block
+  }
+
+  .duet-gallery-placeholder {
+    width: 100%;
+    aspect-ratio: 4/3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 13px;
+    text-align: center;
+    overflow: hidden
+  }
+
+  .duet-logo-placeholder img,
+  .duet-img-placeholder img,
+  .duet-gallery-placeholder img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block
+  }
+
+  .duet-gallery-placeholder.duet-p1 {
+    background: none
+  }
+
+  .duet-gallery-placeholder.duet-p2 {
+    background: none
+  }
+
+  .duet-links {
+    padding: 20px 15px;
+    border-bottom: 1px solid #ccc
+  }
+
+  .duet-links-list {
+    list-style: disc;
+    padding-left: 22px
+  }
+
+  .duet-links-list li {
+    line-height: 1.9
+  }
+
+  .duet-links-list a {
+    color: #00c;
+    text-decoration: underline;
+    font-size: 14px
+  }
+
+  .duet-opinions {
+    padding: 20px 15px;
+    border-bottom: 1px solid #ccc
+  }
+
+  .duet-opinion-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px
+  }
+
+  .duet-opinion-card {
+    border: 1px solid #999;
+    padding: 14px 16px;
+    text-align: center
+  }
+
+  .duet-opinion-text {
+    font-style: italic;
+    font-size: 13.5px;
+    line-height: 1.7;
+    margin-bottom: 8px
+  }
+
+  .duet-opinion-author {
+    font-weight: bold;
+    font-size: 13.5px
+  }
+
+  .duet-student-info {
+    padding: 14px 15px;
+    border-bottom: 1px solid #ccc;
+    text-align: center;
+    font-size: 14px;
+    line-height: 2
+  }
+
+  .duet-student-info a {
+    color: #00c;
+    text-decoration: underline
+  }
+
+  .duet-footer {
+    text-align: center;
+    padding: 10px 15px;
+    font-size: 13px;
+    background: #f5f5f5;
+    border-top: 1px solid #ccc
+  }
+
+  @media(max-width:640px) {
+    .duet-header {
+      flex-direction: column;
+      text-align: center;
+      gap: 10px
+    }
+
+    .duet-welcome-grid {
+      grid-template-columns: 1fr
+    }
+
+    .duet-two-col {
+      grid-template-columns: 1fr
+    }
+
+    .duet-gallery-grid {
+      grid-template-columns: 1fr
+    }
+
+    .duet-opinion-grid {
+      grid-template-columns: 1fr
+    }
+
+    .duet-nav a {
+      margin: 0 4px;
+      font-size: 13px
+    }
+  }
+
+  @media(max-width:400px) {
+    .duet-logo-placeholder {
+      width: 56px;
+      height: 56px;
+      font-size: 9px
+    }
+
+    .duet-uni-name h1 {
+      font-size: 16px
+    }
+
+    .duet-uni-name h2 {
+      font-size: 14px
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="duet-wrapper">
+
+  <header class="duet-header">
+    <div class="duet-logo-placeholder"><img src="https://www.duet.ac.bd/assets/frontend/img/duet-logo.png" alt=""></div>
+    <div class="duet-uni-name">
+      <h1>Dhaka University of Engineering &amp; Technology, Gazipur</h1>
+      <p><em>Technology for Advancement</em></p>
+    </div>
+  </header>
+
+  <nav class="duet-nav">
+    <a href="#">Home</a><span>|</span>
+    <a href="#">About</a><span>|</span>
+    <a href="#">Departments</a><span>|</span>
+    <a href="#">Notice</a><span>|</span>
+    <a href="#">Contact</a>
+  </nav>
+
+  <section class="duet-section">
+    <h2 class="duet-section-title">Welcome to DUET</h2>
+    <div class="duet-welcome-grid">
+      <p class="duet-welcome-text">
+        Dhaka University of Engineering &amp; Technology, Gazipur is one of the leading public engineering universities in Bangladesh. It is committed to provide quality education and research for the development of the nation.
+      </p>
+      <div class="duet-img-placeholder"><img src="img/img1.jpg" alt=""></div>
+    </div>
+  </section>
+
+  <section class="duet-section">
+    <h2 class="duet-section-title">About DUET</h2>
+    <p class="duet-about-text">
+      Dhaka University of Engineering &amp; Technology, Gazipur  was <strong>established in 1963</strong> as a regional engineering college and later upgraded to a full-fledged university. DUET is known for its <strong>quality education</strong>, modern facilities and <strong>disciplined</strong> campus life. Our campus provides a peaceful environment for learning, research and innovation.<br><br>
+      We are dedicated to produce <strong>skilled, honest</strong> and <em><strong>responsible engineers</strong></em> for building a better future.
+    </p>
+  </section>
+
+  <div class="duet-two-col">
+    <div>
+      <h3 class="duet-col-title">Departments</h3>
+      <ul class="duet-dept-list">
+        <li>Department of Computer Science and Engineering (CSE)</li>
+        <li>Department of Electrical and Electronic Engineering (EEE)</li>
+        <li>Department of Civil Engineering (CE)</li>
+        <li>Department of Textile Engineering (TE)</li>
+        <li>Department of Mechanical Engineering (ME)</li>
+        <li>Department of Architecture (ARCH)</li>
+        <li>Department of Industrial &amp; Production Engineering (IPE)</li>
+      </ul>
+    </div>
+    <div>
+      <h3 class="duet-col-title">Academic Process</h3>
+      <ol class="duet-process-list">
+        <li>Admission</li>
+        <li>Class Start</li>
+        <li>Mid Term Examination</li>
+        <li>Final Examination</li>
+        <li>Result Publication</li>
+        <li>Convocation</li>
+      </ol>
+    </div>
+  </div>
+
+  <section class="duet-gallery">
+    <h2 class="duet-section-title">Campus Gallery</h2>
+    <div class="duet-gallery-grid">
+      <div class="duet-gallery-placeholder duet-p1"><img src="img/img2.jpg" alt=""></div>
+      <div class="duet-gallery-placeholder duet-p2"><img src="img/img3.jpg" alt=""></div>
+    </div>
+  </section>
+
+  <section class="duet-links">
+    <h2 class="duet-section-title">Important Links</h2>
+    <ul class="duet-links-list">
+      <li><a href="https://www.duet.ac.bd" target="_blank">DUET Official Website</a></li>
+      <li><a href="#" target="_blank">DUET Facebook Page</a></li>
+      <li><a href="#" target="_blank">DUET Admission Page</a></li>
+    </ul>
+  </section>
+
+  <section class="duet-opinions">
+    <h2 class="duet-section-title">Student Opinion</h2>
+    <div class="duet-opinion-grid">
+      <div class="duet-opinion-card">
+        <p class="duet-opinion-text"><em>DUET is not just a university,<br>it is a place where we build our dreams.</em></p>
+        <p class="duet-opinion-author">— Rahat, CSE Student</p>
+      </div>
+      <div class="duet-opinion-card">
+        <p class="duet-opinion-text"><em>The campus life is very enjoyable and<br>teachers are always supportive.</em></p>
+        <p class="duet-opinion-author">— Nusrat, EEE Student</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="duet-student-info">
+    Name: Arif Hossain<br>
+    Student ID: 214022<br>
+    Department: Computer Science and Engineering (CSE)<br>
+    Email: <a href="mailto:arifhossain@gmail.com">arifhossain@gmail.com</a>
+  </div>
+
+  <footer class="duet-footer">
+    Copyright &copy; 2026 DUET. All Rights Reserved.
+  </footer>
+
+</div>
+
+</body>
+</html>
